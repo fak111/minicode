@@ -1,0 +1,33 @@
+{
+  "name": "minicode",
+  "version": "1.0.0",
+  "description": "A lightweight CLI Agent for interactive coding - perfect for learning Agent implementation",
+  "type": "module",
+  "bin": {
+    "minicode": "./src/cli.ts"
+  },
+  "scripts": {
+    "dev": "bun run src/cli.ts",
+    "build": "tsc",
+    "start": "node dist/cli.js",
+    "test": "bun test"
+  },
+  "keywords": [
+    "cli",
+    "agent",
+    "llm",
+    "ai",
+    "coding",
+    "education"
+  ],
+  "author": "MiniCode",
+  "license": "MIT",
+  "dependencies": {
+    "openai": "^4.0.0",
+    "picocolors": "^1.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "@types/node": "^20.0.0"
+  }
+}

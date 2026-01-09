@@ -1,0 +1,28 @@
+.env
+.env.local
+
+# 依赖
+node_modules
+
+# 构建产物
+dist
+
+# 日志
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+bun-debug.log*
+*.log
+
+# 编辑器/IDE
+.DS_Store
+.vscode
+.idea
+
+# TypeScript
+*.tsbuildinfo
+
+# 覆盖率/测试输出
+coverage
+.nyc_output
