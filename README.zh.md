@@ -16,13 +16,21 @@
 
 ### 一键安装
 
-一行命令安装 MiniCode：
+**Linux / macOS:**
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/fak111/minicode/main/install.sh | bash
 ```
 
+**Windows (PowerShell):**
+
+```powershell
+irm https://raw.githubusercontent.com/fak111/minicode/main/install.ps1 | iex
+```
+
 安装完成后：
+
+**Linux / macOS:**
 
 1. 设置 API Key：
    ```bash
@@ -40,9 +48,21 @@ curl -fsSL https://raw.githubusercontent.com/fak111/minicode/main/install.sh | b
    minicode
    ```
 
+**Windows:**
+
+1. 将 `%USERPROFILE%\AppData\Local\bin` 添加到系统 PATH 环境变量
+2. 设置 API Key：
+   ```powershell
+   $env:OPENAI_API_KEY="your-api-key-here"
+   ```
+3. 重新打开终端，然后运行：
+   ```powershell
+   minicode
+   ```
+
 安装脚本会自动：
 - 检查并安装 Bun（如果未安装）
-- 克隆仓库到 `~/.minicode`
+- 克隆仓库到 `~/.minicode` (Linux/macOS) 或 `%USERPROFILE%\.minicode` (Windows)
 - 安装依赖
 - 创建全局 `minicode` 命令
 

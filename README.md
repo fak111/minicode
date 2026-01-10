@@ -16,13 +16,21 @@ A lightweight CLI Agent implementation, perfect for learning Agent development a
 
 ### One-Command Install
 
-Install MiniCode with a single command:
+**Linux / macOS:**
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/fak111/minicode/main/install.sh | bash
 ```
 
+**Windows (PowerShell):**
+
+```powershell
+irm https://raw.githubusercontent.com/fak111/minicode/main/install.ps1 | iex
+```
+
 After installation:
+
+**Linux / macOS:**
 
 1. Set your API Key:
    ```bash
@@ -40,9 +48,21 @@ After installation:
    minicode
    ```
 
+**Windows:**
+
+1. Add `%USERPROFILE%\AppData\Local\bin` to your system PATH environment variable
+2. Set your API Key:
+   ```powershell
+   $env:OPENAI_API_KEY="your-api-key-here"
+   ```
+3. Restart your terminal and run:
+   ```powershell
+   minicode
+   ```
+
 The installation script will:
 - Check and install Bun if needed
-- Clone the repository to `~/.minicode`
+- Clone the repository to `~/.minicode` (Linux/macOS) or `%USERPROFILE%\.minicode` (Windows)
 - Install dependencies
 - Create a global `minicode` command
 
