@@ -12,6 +12,40 @@
 - 🎨 **彩色终端** - 用户友好的界面设计
 - 📚 **教学友好** - 代码简洁，结构清晰，约 300 行
 
+## 安装
+
+### 一键安装
+
+一行命令安装 MiniCode：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/fak111/minicode/main/install.sh | bash
+```
+
+安装完成后：
+
+1. 设置 API Key：
+   ```bash
+   export OPENAI_API_KEY="your-api-key-here"
+   ```
+
+2. 将 `~/.local/bin` 添加到 PATH（如果还没有添加）：
+   ```bash
+   export PATH="$HOME/.local/bin:$PATH"
+   # 将这一行添加到 ~/.bashrc 或 ~/.zshrc 以持久化
+   ```
+
+3. 运行 MiniCode：
+   ```bash
+   minicode
+   ```
+
+安装脚本会自动：
+- 检查并安装 Bun（如果未安装）
+- 克隆仓库到 `~/.minicode`
+- 安装依赖
+- 创建全局 `minicode` 命令
+
 ## 快速开始
 
 ### 1. 安装依赖

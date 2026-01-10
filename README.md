@@ -12,6 +12,40 @@ A lightweight CLI Agent implementation, perfect for learning Agent development a
 - 🎨 **Colorful Terminal** - User-friendly interface design
 - 📚 **Education-Friendly** - Clean code, clear structure, ~300 lines
 
+## Installation
+
+### One-Command Install
+
+Install MiniCode with a single command:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/fak111/minicode/main/install.sh | bash
+```
+
+After installation:
+
+1. Set your API Key:
+   ```bash
+   export OPENAI_API_KEY="your-api-key-here"
+   ```
+
+2. Add `~/.local/bin` to your PATH (if not already added):
+   ```bash
+   export PATH="$HOME/.local/bin:$PATH"
+   # Add this line to ~/.bashrc or ~/.zshrc for persistence
+   ```
+
+3. Run MiniCode:
+   ```bash
+   minicode
+   ```
+
+The installation script will:
+- Check and install Bun if needed
+- Clone the repository to `~/.minicode`
+- Install dependencies
+- Create a global `minicode` command
+
 ## Quick Start
 
 ### 1. Install Dependencies

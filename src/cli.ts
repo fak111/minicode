@@ -1,3 +1,4 @@
+#!/usr/bin/env bun
 import readline from "readline/promises"
 import pc from "picocolors"
 import { loadConfig } from "./config.js"
