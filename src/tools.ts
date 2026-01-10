@@ -56,6 +56,7 @@ export async function runTool(
   args: Record<string, unknown>,
   workdir: string
 ): Promise<string> {
+  console.log(pc.cyan("⚡ ACT"))
   console.log(pc.green("🛠"), pc.gray(`${name}(${JSON.stringify(args)})`))
 
   try {

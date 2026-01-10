@@ -38,7 +38,7 @@ export class NanoSession {
       let fullContent = ""
       let hasToolCalls = false
       const toolCallsMap = new Map<string, ToolCall>()
-      
+
       // 处理流式响应
       for await (const chunk of stream) {
         const delta = chunk.choices[0]?.delta
@@ -46,43 +46,43 @@ export class NanoSession {
         if (delta?.content) {
           fullContent += delta.content
           if (onChunk) {
-            onChunk(delta.content)
+            onChunk(delta.content)//real time output
           }
         }
 
-      if (delta?.tool_calls) {
-        hasToolCalls = true
-        for (const tc of delta.tool_calls) {
-          if (tc.id) {
-            // New tool call chunk with id
-            const existing = toolCallsMap.get(tc.id)
-            if (existing) {
-              // Append arguments to existing call
-              if (tc.function?.arguments) {
-                existing.function.arguments += tc.function.arguments
-              }
-            } else {
-              // Create new entry
-              toolCallsMap.set(tc.id, {
-                id: tc.id,
-                type: "function",
-                function: {
-                  name: tc.function?.name || "",
-                  arguments: tc.function?.arguments || ""
+        if (delta?.tool_calls) {
+          hasToolCalls = true
+          for (const tc of delta.tool_calls) {
+            if (tc.id) {
+              // New tool call chunk with id
+              const existing = toolCallsMap.get(tc.id)
+              if (existing) {
+                // Append arguments to existing call
+                if (tc.function?.arguments) {
+                  existing.function.arguments += tc.function.arguments
                 }
-              })
-            }
-          } else if (tc.function?.arguments) {
-            // Arguments chunk without id - append to the most recently created tool call
-            // This handles DeepSeek's streaming behavior where arguments come in multiple chunks
-            const entries = Array.from(toolCallsMap.values())
-            if (entries.length > 0) {
-              const lastEntry = entries[entries.length - 1]
-              lastEntry.function.arguments += tc.function.arguments
+              } else {
+                // Create new entry
+                toolCallsMap.set(tc.id, {
+                  id: tc.id,
+                  type: "function",
+                  function: {
+                    name: tc.function?.name || "",
+                    arguments: tc.function?.arguments || ""
+                  }
+                })
+              }
+            } else if (tc.function?.arguments) {
+              // Arguments chunk without id - append to the most recently created tool call
+              // This handles DeepSeek's streaming behavior where arguments come in multiple chunks
+              const entries = Array.from(toolCallsMap.values())
+              if (entries.length > 0) {
+                const lastEntry = entries[entries.length - 1]
+                lastEntry.function.arguments += tc.function.arguments
+              }
             }
           }
         }
-      }
       }
 
       const message: Message = {
@@ -103,6 +103,7 @@ export class NanoSession {
             args,
             this.workdir
           )
+          console.log(pc.blue("👁 OBSERVE"))
           console.log(pc.gray(result))
           console.log("")
 
@@ -113,6 +114,7 @@ export class NanoSession {
           })
         }
 
+        console.log(pc.magenta("🔄 REPEAT"))
         continue
       }
 

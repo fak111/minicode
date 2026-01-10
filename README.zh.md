@@ -33,17 +33,18 @@ irm https://raw.githubusercontent.com/fak111/minicode/main/install.ps1 | iex
 **Linux / macOS:**
 
 1. 设置 API Key：
+
    ```bash
    export OPENAI_API_KEY="your-api-key-here"
    ```
-
 2. 将 `~/.local/bin` 添加到 PATH（如果还没有添加）：
+
    ```bash
    export PATH="$HOME/.local/bin:$PATH"
    # 将这一行添加到 ~/.bashrc 或 ~/.zshrc 以持久化
    ```
-
 3. 运行 MiniCode：
+
    ```bash
    minicode
    ```
@@ -61,6 +62,7 @@ irm https://raw.githubusercontent.com/fak111/minicode/main/install.ps1 | iex
    ```
 
 安装脚本会自动：
+
 - 检查并安装 Bun（如果未安装）
 - 克隆仓库到 `~/.minicode` (Linux/macOS) 或 `%USERPROFILE%\.minicode` (Windows)
 - 安装依赖
@@ -106,10 +108,8 @@ bun run dev
 然后输入你的问题：
 
 ```
-➜ ls
-➜ read package.json
 ➜ 这个项目是做什么的？
-➜ exit
+
 ```
 
 ## 项目结构
@@ -176,12 +176,12 @@ MiniCode 使用 **ReAct 模式**（Reasoning + Acting）：
 
 ## 环境变量
 
-| 变量                | 必填 | 默认值                       | 说明             |
-| ------------------- | ---- | ---------------------------- | ---------------- |
-| `OPENAI_API_KEY`  | 是   | -                            | API Key          |
-| `OPENAI_BASE_URL` | 否   | `https://api.deepseek.com` | API 基础 URL     |
-| `OPENAI_MODEL`    | 否   | `deepseek-chat`            | 模型名称         |
-| `WORKDIR`         | 否   | 当前目录                     | 工作目录         |
+| 变量                | 必填 | 默认值                       | 说明         |
+| ------------------- | ---- | ---------------------------- | ------------ |
+| `OPENAI_API_KEY`  | 是   | -                            | API Key      |
+| `OPENAI_BASE_URL` | 否   | `https://api.deepseek.com` | API 基础 URL |
+| `OPENAI_MODEL`    | 否   | `deepseek-chat`            | 模型名称     |
+| `WORKDIR`         | 否   | 当前目录                     | 工作目录     |
 
 ## 支持的模型
 
@@ -195,6 +195,7 @@ MiniCode 支持任何兼容 OpenAI API 的模型，例如：
 - 其他兼容 OpenAI API 的模型
 
 **使用示例：**
+
 ```bash
 # 使用 GPT-4 Turbo
 export OPENAI_MODEL="gpt-4-turbo"

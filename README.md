@@ -33,17 +33,18 @@ After installation:
 **Linux / macOS:**
 
 1. Set your API Key:
+
    ```bash
    export OPENAI_API_KEY="your-api-key-here"
    ```
-
 2. Add `~/.local/bin` to your PATH (if not already added):
+
    ```bash
    export PATH="$HOME/.local/bin:$PATH"
    # Add this line to ~/.bashrc or ~/.zshrc for persistence
    ```
-
 3. Run MiniCode:
+
    ```bash
    minicode
    ```
@@ -61,6 +62,7 @@ After installation:
    ```
 
 The installation script will:
+
 - Check and install Bun if needed
 - Clone the repository to `~/.minicode` (Linux/macOS) or `%USERPROFILE%\.minicode` (Windows)
 - Install dependencies
@@ -106,10 +108,8 @@ bun run dev
 Then enter your questions:
 
 ```
-➜ ls
-➜ read package.json
 ➜ What does this project do?
-➜ exit
+
 ```
 
 ## Project Structure
@@ -139,12 +139,12 @@ cli.ts → NanoSession.chat() → OpenAI API (streaming)
 
 ### Core Files
 
-| File       | Lines | Responsibility                          |
-| ---------- | ----- | --------------------------------------- |
-| config.ts  | ~60   | Config loading, type definitions, System Prompt |
+| File       | Lines | Responsibility                                      |
+| ---------- | ----- | --------------------------------------------------- |
+| config.ts  | ~60   | Config loading, type definitions, System Prompt     |
 | tools.ts   | ~70   | Tool definitions, tool execution, output truncation |
-| session.ts | ~80   | ReAct loop, streaming output processing |
-| cli.ts     | ~55   | REPL loop, user interaction             |
+| session.ts | ~80   | ReAct loop, streaming output processing             |
+| cli.ts     | ~55   | REPL loop, user interaction                         |
 
 ## How It Works
 
@@ -175,12 +175,12 @@ Steps to add new tools:
 
 ## Environment Variables
 
-| Variable            | Required | Default                       | Description      |
-| ------------------- | -------- | ----------------------------- | ---------------- |
-| `OPENAI_API_KEY`  | Yes      | -                             | API Key          |
-| `OPENAI_BASE_URL` | No       | `https://api.deepseek.com` | API Base URL     |
-| `OPENAI_MODEL`    | No       | `deepseek-chat`            | Model name       |
-| `WORKDIR`         | No       | Current directory             | Working directory |
+| Variable            | Required | Default                      | Description       |
+| ------------------- | -------- | ---------------------------- | ----------------- |
+| `OPENAI_API_KEY`  | Yes      | -                            | API Key           |
+| `OPENAI_BASE_URL` | No       | `https://api.deepseek.com` | API Base URL      |
+| `OPENAI_MODEL`    | No       | `deepseek-chat`            | Model name        |
+| `WORKDIR`         | No       | Current directory            | Working directory |
 
 ## Supported Models
 
@@ -194,6 +194,7 @@ MiniCode supports any OpenAI API-compatible models, such as:
 - Other OpenAI API-compatible models
 
 **Usage Examples:**
+
 ```bash
 # Use GPT-4 Turbo
 export OPENAI_MODEL="gpt-4-turbo"
