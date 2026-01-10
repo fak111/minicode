@@ -1,167 +1,168 @@
 # MiniCode
 
-一个轻量级的 CLI Agent 实现，适合学习 Agent 开发的教学项目。
+[中文](README.zh.md) | English
 
-## 特性
+A lightweight CLI Agent implementation, perfect for learning Agent development as an educational project.
 
-- 🤖 **智能对话** - 基于 LLM 的对话能力（支持多种模型）
-- 🔧 **工具调用** - 支持 bash 命令执行和文件读取
-- 📺 **流式输出** - 实时显示思考过程
-- 🎨 **彩色终端** - 用户友好的界面设计
-- 📚 **教学友好** - 代码简洁，结构清晰，约 300 行
+## Features
 
-## 快速开始
+- 🤖 **Intelligent Conversation** - LLM-based dialogue capabilities (supports multiple models)
+- 🔧 **Tool Calling** - Supports bash command execution and file reading
+- 📺 **Streaming Output** - Real-time display of thinking process
+- 🎨 **Colorful Terminal** - User-friendly interface design
+- 📚 **Education-Friendly** - Clean code, clear structure, ~300 lines
 
-### 1. 安装依赖
+## Quick Start
+
+### 1. Install Dependencies
 
 ```bash
 cd minicode
 bun install
 ```
 
-### 2. 配置 API Key
+### 2. Configure API Key
 
 ```bash
 cp .env.example .env
-# 编辑 .env 文件，填入你的 API Key
+# Edit .env file and add your API Key
 ```
 
-或直接设置环境变量：
+Or set environment variables directly:
 
 ```bash
 export OPENAI_API_KEY="your_api_key_here"
 ```
 
-### 3. 运行
+### 3. Run
 
-**One-shot 模式（单次执行）：**
+**One-shot Mode (Single Execution):**
 
 ```bash
-
 bun run dev "read package.json"
 bun run dev "List files and tell me about the project"
 ```
 
-**REPL 模式（交互式对话）：**
+**REPL Mode (Interactive Conversation):**
 
 ```bash
 bun run dev
 ```
 
-然后输入你的问题：
+Then enter your questions:
 
 ```
 ➜ ls
 ➜ read package.json
-➜ 这个项目是做什么的？
+➜ What does this project do?
 ➜ exit
 ```
 
-## 项目结构
+## Project Structure
 
 ```
 minicode/
-├── package.json         # 项目配置
-├── tsconfig.json        # TypeScript 配置
-├── .env.example         # 环境变量示例
-├── README.md            # 本文件
+├── package.json         # Project configuration
+├── tsconfig.json        # TypeScript configuration
+├── .env.example         # Environment variables example
+├── README.md            # This file
 └── src/
-    ├── config.ts        # 配置管理
-    ├── tools.ts         # 工具定义
-    ├── session.ts       # 会话管理 + ReAct 循环
-    └── cli.ts           # CLI 入口
+    ├── config.ts        # Configuration management
+    ├── tools.ts         # Tool definitions
+    ├── session.ts       # Session management + ReAct loop
+    └── cli.ts           # CLI entry point
 ```
 
-## 代码架构
+## Code Architecture
 
 ```
-cli.ts → NanoSession.chat() → OpenAI API (流式)
+cli.ts → NanoSession.chat() → OpenAI API (streaming)
          ↓
-       工具调用 → runTool() → bash / read_file
+       Tool calls → runTool() → bash / read_file
          ↓
-       结果 → 返回给 LLM 继续思考
+       Results → Return to LLM for continued thinking
 ```
 
-### 核心文件说明
+### Core Files
 
-| 文件       | 行数 | 职责                              |
-| ---------- | ---- | --------------------------------- |
-| config.ts  | ~60  | 配置加载、类型定义、System Prompt |
-| tools.ts   | ~70  | 工具定义、工具执行、输出截断      |
-| session.ts | ~80  | ReAct 循环、流式输出处理          |
-| cli.ts     | ~55  | REPL 循环、用户交互               |
+| File       | Lines | Responsibility                          |
+| ---------- | ----- | --------------------------------------- |
+| config.ts  | ~60   | Config loading, type definitions, System Prompt |
+| tools.ts   | ~70   | Tool definitions, tool execution, output truncation |
+| session.ts | ~80   | ReAct loop, streaming output processing |
+| cli.ts     | ~55   | REPL loop, user interaction             |
 
-## 工作原理
+## How It Works
 
-MiniCode 使用 **ReAct 模式**（Reasoning + Acting）：
+MiniCode uses the **ReAct Pattern** (Reasoning + Acting):
 
-1. **Think**: 用户输入 → LLM 分析
-2. **Act**: LLM 决定调用工具 → 执行工具
-3. **Observe**: 工具结果 → 返回给 LLM
-4. **Repeat**: LLM 基于结果继续思考或回答
+1. **Think**: User input → LLM analysis
+2. **Act**: LLM decides to call tools → Execute tools
+3. **Observe**: Tool results → Return to LLM
+4. **Repeat**: LLM continues thinking or responds based on results
 
-## 教学要点
+## Educational Highlights
 
-这个项目展示了：
+This project demonstrates:
 
-1. **环境变量配置** - `config.ts` 中从 `process.env` 读取
-2. **工具定义** - `tools.ts` 中的 JSON Schema 定义
-3. **ReAct 循环** - `session.ts` 中的 while 循环
-4. **流式输出** - `session.ts` 中的 `for await...of` 遍历
-5. **REPL 实现** - `cli.ts` 中的 `readline/promises`
+1. **Environment Variable Configuration** - Reading from `process.env` in `config.ts`
+2. **Tool Definitions** - JSON Schema definitions in `tools.ts`
+3. **ReAct Loop** - `while` loop in `session.ts`
+4. **Streaming Output** - `for await...of` iteration in `session.ts`
+5. **REPL Implementation** - `readline/promises` in `cli.ts`
 
-## 扩展建议
+## Extension Suggestions
 
-添加新工具的步骤：
+Steps to add new tools:
 
-1. 在 `tools.ts` 的 `TOOLS` 数组中添加定义
-2. 在 `runTool()` 函数中添加执行逻辑
-3. 在 `config.ts` 的 `SYSTEM_PROMPT` 中说明新工具
+1. Add definition to the `TOOLS` array in `tools.ts`
+2. Add execution logic to the `runTool()` function
+3. Document the new tool in `SYSTEM_PROMPT` in `config.ts`
 
-## 环境变量
+## Environment Variables
 
-| 变量                | 必填 | 默认值                       | 说明             |
-| ------------------- | ---- | ---------------------------- | ---------------- |
-| `OPENAI_API_KEY`  | 是   | -                            | API Key          |
-| `OPENAI_BASE_URL` | 否   | `https://api.deepseek.com` | API 基础 URL     |
-| `OPENAI_MODEL`    | 否   | `deepseek-chat`            | 模型名称         |
-| `WORKDIR`         | 否   | 当前目录                     | 工作目录         |
+| Variable            | Required | Default                       | Description      |
+| ------------------- | -------- | ----------------------------- | ---------------- |
+| `OPENAI_API_KEY`  | Yes      | -                             | API Key          |
+| `OPENAI_BASE_URL` | No       | `https://api.deepseek.com` | API Base URL     |
+| `OPENAI_MODEL`    | No       | `deepseek-chat`            | Model name       |
+| `WORKDIR`         | No       | Current directory             | Working directory |
 
-## 支持的模型
+## Supported Models
 
-MiniCode 支持任何兼容 OpenAI API 的模型，例如：
+MiniCode supports any OpenAI API-compatible models, such as:
 
-- `deepseek-chat` - DeepSeek 对话模型（默认）
-- `deepseek-coder` - DeepSeek 代码模型
+- `deepseek-chat` - DeepSeek chat model (default)
+- `deepseek-coder` - DeepSeek code model
 - `gpt-4-turbo` - OpenAI GPT-4 Turbo
 - `gpt-3.5-turbo` - OpenAI GPT-3.5 Turbo
-- `qwen-turbo` - 通义千问模型
-- 其他兼容 OpenAI API 的模型
+- `qwen-turbo` - Qwen model
+- Other OpenAI API-compatible models
 
-**使用示例：**
+**Usage Examples:**
 ```bash
-# 使用 GPT-4 Turbo
+# Use GPT-4 Turbo
 export OPENAI_MODEL="gpt-4-turbo"
 export OPENAI_BASE_URL="https://api.openai.com/v1"
 
-# 使用 DeepSeek Coder
+# Use DeepSeek Coder
 export OPENAI_MODEL="deepseek-coder"
 export OPENAI_BASE_URL="https://api.deepseek.com"
 
-# 使用通义千问
+# Use Qwen
 export OPENAI_MODEL="qwen-turbo"
 export OPENAI_BASE_URL="https://dashscope.aliyuncs.com/compatible-mode/v1"
 ```
 
-## 依赖
+## Dependencies
 
-- [Bun](https://bun.sh) - 运行时
-- [OpenAI SDK](https://github.com/openai/openai-node) - LLM 接口
-- [picocolors](https://github.com/alexeyraspopov/picocolors) - 彩色输出
+- [Bun](https://bun.sh) - Runtime
+- [OpenAI SDK](https://github.com/openai/openai-node) - LLM interface
+- [picocolors](https://github.com/alexeyraspopov/picocolors) - Colored output
 
-## 致谢
+## Acknowledgments
 
-本项目的灵感部分来源于开源 AI Coding Agent 项目 [OpenCode](https://github.com/anomalyco/opencode)。
+This project is partially inspired by the open-source AI Coding Agent project [OpenCode](https://github.com/anomalyco/opencode).
 
 ## License
 
